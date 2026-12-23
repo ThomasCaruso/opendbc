@@ -359,10 +359,8 @@ class CarDocs:
       if self.row[Column.STEERING_TORQUE] != Star.FULL:
         sentence_builder += " This car may not be able to take tight turns on its own."
 
-      # experimental mode
-      exp_link = "<a href='https://blog.comma.ai/090release/#experimental-mode' target='_blank' class='highlight'>Experimental mode</a>"
       if CP.openpilotLongitudinalControl and not CP.alphaLongitudinalAvailable and CP.autoResumeSng:
-        sentence_builder += f" Traffic light and stop sign handling is also available in {exp_link}."
+        sentence_builder += " Traffic light and stop sign handling is also available."
 
       return sentence_builder.format(car_model=f"{self.make} {self.model}", alc=alc, acc=acc)
 
